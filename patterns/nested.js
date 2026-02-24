@@ -26,8 +26,8 @@ export function makeBoard(rows, cols) {
  *
  * For example, this is a 2x2 triangle:
  * [
- *   ["-"],
- *   ["-", "-"]
+ * ["-"],
+ * ["-", "-"]
  * ]
  *
  * @param {*} size - the number of rows in the triangle
@@ -36,15 +36,42 @@ export function makeBoard(rows, cols) {
  * @returns `[]` if `size` is 0 or negative
  */
 export function makeTriangle(size) {
-  // TODO
+  // GUARD: Check for valid number and positive size
+  if (typeof size !== "number") return null;
+  if (size <= 0) return [];
+
+  const triangle = [];
+  for (let i = 0; i < size; i++) {
+    const row = [];
+    // The inner loop runs (i + 1) times so each row grows larger
+    for (let j = 0; j <= i; j++) {
+      row.push("-");
+    }
+    triangle.push(row);
+  }
+  return triangle;
 }
 
 /**
  * @param {string[]} words
  * @param {string} letter - a single character
  * @returns {number}  the number of times `letter` appears in all the words
- * @returns `0` if `letter is not a string
+ * @returns `0` if `letter` is not a string
  */
 export function countLetter(words, letter) {
-  // TODO
+  if (typeof letter !== "string") return 0;
+
+  let count = 0; 
+  
+  for (let i = 0; i < words.length; i++) {
+    const currentWord = words[i];
+    
+      for (let j = 0; j < currentWord.length; j++) {
+      if (currentWord[j] === letter) {
+        count++;
+      }
+    }
+  }
+  
+  return count;
 }

@@ -18,7 +18,15 @@ export function multiply(num1, num2) {
  * @returns {string} "Who would you like to vote for?" if `age` is 18 or older
  */
 export function vote(age) {
-  // TODO
+   if (typeof age !== "number") {
+    return "Age not valid.";
+  }
+
+  if (age < 18) {
+    return "You must be 18 or older to vote.";
+  }
+
+  return "Who would you like to vote for?";
 }
 
 /**
@@ -28,5 +36,11 @@ export function vote(age) {
  * @returns `undefined` if either argument is not a string
  */
 export function concatenateStrings(str1, str2) {
-  // TODO
+  // GUARD: Check if BOTH inputs are strings
+  if (typeof str1 !== "string" || typeof str2 !== "string") {
+    return undefined;
+  }
+
+  // Main logic: Join the strings together
+  return str1 + str2;
 }
